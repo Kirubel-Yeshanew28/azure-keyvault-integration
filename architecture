@@ -1,0 +1,31 @@
+Data Flow:
+User triggers deployment via Azure CLI/GitHub Actions.
+
+Bicep deploys Key Vault, App Service Plan, and Web App with Managed Identity.
+
+Key Vault stores secrets securely.
+
+Web App uses Managed Identity to authenticate to Key Vault.
+
+Web App fetches secrets at runtime securely, avoiding hardcoded credentials.
+
+
+
+
+User
+  │
+  ▼
+Azure CLI or GitHub Actions
+  │
+  ▼
++----------------------+
+|    Bicep Template    |
++----------------------+
+  │              │
+  ▼              ▼
++---------+    +------------+
+| Key Vault|    | App Service|
++---------+    +------------+
+       ▲            │
+       │            │ (Managed Identity authenticates)
+       └────────────┘
